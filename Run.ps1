@@ -2,9 +2,9 @@
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$repo = 'https://github.com/USUARIO/venice-tweaks/archive/refs/heads/main.zip'
+$repo = 'https://github.com/side818838/Side-tweks/archive/refs/heads/main.zip'
 $dest = Join-Path $env:ProgramData 'VeniceTweaks'
-$raw  = 'https://raw.githubusercontent.com/USUARIO/venice-tweaks/main/run.ps1'
+$raw  = 'https://raw.githubusercontent.com/side818838/Side-tweks/main/Run.ps1'
 
 $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')
 if (-not $admin) {
