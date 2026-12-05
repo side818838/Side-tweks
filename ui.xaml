@@ -1,0 +1,128 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Venice Tweaks" Height="880" Width="1360" WindowStartupLocation="CenterScreen"
+        Background="#0A0714" FontFamily="Segoe UI">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <Border Grid.Row="0" Background="#B3120A1F" Padding="18,12">
+      <StackPanel>
+        <Grid>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="VENICE" FontSize="22" FontWeight="Black" Foreground="#FFFFFF"/>
+            <TextBlock Text=" TWEAKS" FontSize="22" FontWeight="Black" Foreground="#A855F7"/>
+            <Border Background="#2A0E3D" CornerRadius="6" Padding="8,2" Margin="12,4,0,0">
+              <TextBlock Text="v1.0" FontSize="10" Foreground="#C4A5FF"/>
+            </Border>
+            <Border x:Name="RebootBadge" Background="#FF7A45" CornerRadius="6" Padding="8,2" Margin="8,4,0,0" Visibility="Collapsed">
+              <TextBlock Text="REINICIO PENDIENTE" FontSize="10" FontWeight="Bold" Foreground="#180A00"/>
+            </Border>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="BtnQuickCPU" Content="Instalar Quick CPU" Padding="12,6" Margin="0,0,8,0"
+                    Background="#1E1233" Foreground="#D9CCFF" BorderBrush="#4C2A7A" BorderThickness="1" Cursor="Hand"/>
+            <Button x:Name="BtnGeek" Content="Instalar Geek Uninstaller" Padding="12,6"
+                    Background="#1E1233" Foreground="#D9CCFF" BorderBrush="#4C2A7A" BorderThickness="1" Cursor="Hand"/>
+          </StackPanel>
+        </Grid>
+
+        <UniformGrid Columns="4" Margin="0,12,0,0">
+          <StackPanel Margin="0,0,10,0"><TextBlock Text="SISTEMA" FontSize="9" Foreground="#8B7FB0"/>
+            <TextBlock x:Name="InfoOS" FontSize="11" Foreground="#E9E2FF" TextWrapping="Wrap"/>
+            <TextBlock x:Name="InfoUp" FontSize="9" Foreground="#6F648F"/></StackPanel>
+          <StackPanel Margin="0,0,10,0"><TextBlock Text="CPU" FontSize="9" Foreground="#8B7FB0"/>
+            <TextBlock x:Name="InfoCPU" FontSize="11" Foreground="#E9E2FF" TextWrapping="Wrap"/></StackPanel>
+          <StackPanel Margin="0,0,10,0"><TextBlock Text="GPU" FontSize="9" Foreground="#8B7FB0"/>
+            <TextBlock x:Name="InfoGPU" FontSize="11" Foreground="#E9E2FF" TextWrapping="Wrap"/></StackPanel>
+          <StackPanel><TextBlock Text="RAM" FontSize="9" Foreground="#8B7FB0"/>
+            <TextBlock x:Name="InfoRAM" FontSize="11" Foreground="#E9E2FF" TextWrapping="Wrap"/></StackPanel>
+        </UniformGrid>
+        <UniformGrid Columns="2" Margin="0,8,0,0">
+          <StackPanel Margin="0,0,10,0"><TextBlock Text="DISCO" FontSize="9" Foreground="#8B7FB0"/>
+            <TextBlock x:Name="InfoDisk" FontSize="11" Foreground="#E9E2FF" TextWrapping="Wrap"/></StackPanel>
+          <StackPanel><TextBlock Text="PLACA / RED" FontSize="9" Foreground="#8B7FB0"/>
+            <TextBlock x:Name="InfoBoard" FontSize="11" Foreground="#E9E2FF"/>
+            <TextBlock x:Name="InfoNet" FontSize="11" Foreground="#9C8FC4"/></StackPanel>
+        </UniformGrid>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Row="1" Background="#B30D0818" Padding="18,10">
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBox x:Name="SearchBox" Grid.Column="0" Height="32" Background="#1A1029" Foreground="#EDE7FF"
+                 BorderBrush="#3D2A5C" Padding="8,4" FontSize="12"/>
+        <ComboBox x:Name="RiskFilter" Grid.Column="1" Width="170" Height="32" Margin="10,0,0,0" Background="#1A1029" Foreground="#EDE7FF">
+          <ComboBoxItem Content="Todos los riesgos" IsSelected="True"/>
+          <ComboBoxItem Content="Bajo"/><ComboBoxItem Content="Medio"/>
+          <ComboBoxItem Content="Alto"/><ComboBoxItem Content="Extremo"/>
+        </ComboBox>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+          <Button x:Name="BtnSafeCat" Content="Aplicar seguros de categoria" Padding="10,5" Background="#14532D" Foreground="#BBF7D0" BorderBrush="#22C55E" Cursor="Hand"/>
+          <Button x:Name="BtnRestoreAll" Content="Restaurar todo" Padding="10,5" Margin="8,0,0,0" Background="#3B0D1C" Foreground="#FFC7D6" BorderBrush="#F43F5E" Cursor="Hand"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="2">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Background="#8C0B0716" BorderBrush="#2A1C3E" BorderThickness="0,0,1,0">
+        <ListBox x:Name="CatList" Background="Transparent" BorderThickness="0" Foreground="#C9BEE8"
+                 Padding="8" FontSize="12"/>
+      </Border>
+      <ListBox x:Name="TweakList" Grid.Column="1" Background="Transparent" BorderThickness="0" Padding="14"
+               VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.ItemContainerStyle>
+          <Style TargetType="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+          </Style>
+        </ListBox.ItemContainerStyle>
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Border Background="#CC140E24" CornerRadius="10" BorderBrush="#2E2148" BorderThickness="1" Padding="14,10" Margin="0,0,0,8">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="8" Height="8" Fill="{Binding StateColor}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="#F2ECFF"/>
+                    <Border Background="{Binding RiskColor}" CornerRadius="4" Padding="6,1" Margin="10,0,0,0">
+                      <TextBlock Text="{Binding Risk}" FontSize="9" FontWeight="Bold" Foreground="#0B0616"/>
+                    </Border>
+                    <Border Background="#3B2A12" CornerRadius="4" Padding="6,1" Margin="6,0,0,0" Visibility="{Binding RebootVis}">
+                      <TextBlock Text="{Binding Reboot}" FontSize="9" FontWeight="Bold" Foreground="#FFC24B"/>
+                    </Border>
+                  </StackPanel>
+                  <TextBlock Text="{Binding Desc}" FontSize="11" Foreground="#A79CC4" TextWrapping="Wrap" Margin="16,4,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="{Binding BtnText}" Tag="{Binding}" Width="92" Height="30"
+                        Background="{Binding BtnColor}" Foreground="#FFFFFF" BorderThickness="0"
+                        FontSize="11" FontWeight="SemiBold" Cursor="Hand" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Grid>
+
+    <Border Grid.Row="3" Background="#B30D0818" Padding="18,12">
+      <StackPanel>
+        <Grid>
+          <TextBlock x:Name="ScoreLabel" Text="SIN OPTIMIZAR" FontSize="10" FontWeight="Bold" Foreground="#C9BEE8"/>
+          <TextBlock x:Name="ScoreTxt" Text="0 %" FontSize="13" FontWeight="Black" Foreground="#FFFFFF" HorizontalAlignment="Right"/>
+        </Grid>
+        <Border x:Name="ScoreTrack" Height="12" CornerRadius="6" Background="#241734" Margin="0,6,0,0" ClipToBounds="True">
+          <Border x:Name="ScoreBar" Width="0" CornerRadius="6" Background="#FF7A45" HorizontalAlignment="Left"/>
+        </Border>
+        <TextBlock x:Name="StatusBar" Text="Listo." FontSize="10" Foreground="#8B7FB0" Margin="0,8,0,0"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
