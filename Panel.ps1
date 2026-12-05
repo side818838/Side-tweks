@@ -22,7 +22,7 @@ $ui = @{}
     $ui[$_] = $win.FindName($_)
 }
 
-$bg = Join-Path $Root 'fondo.jpg'
+$bg = Join-Path $Root 'IMG_0767.png'
 if (Test-Path $bg) {
     $img = New-Object Windows.Media.Imaging.BitmapImage
     $img.BeginInit(); $img.UriSource = [Uri]$bg; $img.CacheOption = 'OnLoad'; $img.EndInit()
